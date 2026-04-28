@@ -7,7 +7,11 @@ import { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function Protocols() {
-  const { data: protocols, isLoading } = useListProtocols();
+  const { data: protocols, isLoading } = useListProtocols({
+    query: {
+      queryKey: ["protocols"]
+    }
+  });
   const [search, setSearch] = useState("");
 
   const filtered = protocols?.filter(p => 

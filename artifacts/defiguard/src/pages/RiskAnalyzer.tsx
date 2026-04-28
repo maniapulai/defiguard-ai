@@ -13,7 +13,10 @@ export function RiskAnalyzer() {
   const isValidAddress = address && /^0x[a-fA-F0-9]{40}$/.test(address);
 
   const { data: risk, isLoading, error } = useGetWalletRisk(address || "", {
-    query: { enabled: !!isValidAddress }
+    query: { 
+      queryKey: ["riskReport", address],
+      enabled: !!isValidAddress 
+    }
   });
 
   if (!address || !isValidAddress) return null;

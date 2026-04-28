@@ -17,19 +17,31 @@ export function Dashboard() {
   const isValidAddress = address && /^0x[a-fA-F0-9]{40}$/.test(address);
 
   const { data: overview, isLoading: overviewLoading, error: overviewError } = useGetWalletOverview(address || "", {
-    query: { enabled: !!isValidAddress }
+    query: { 
+      queryKey: ["walletOverview", address],
+      enabled: !!isValidAddress 
+    }
   });
 
   const { data: tokens, isLoading: tokensLoading } = useGetWalletTokens(address || "", {
-    query: { enabled: !!isValidAddress }
+    query: { 
+      queryKey: ["walletTokens", address],
+      enabled: !!isValidAddress 
+    }
   });
 
   const { data: transactions, isLoading: txLoading } = useGetWalletTransactions(address || "", {
-    query: { enabled: !!isValidAddress }
+    query: { 
+      queryKey: ["walletTransactions", address],
+      enabled: !!isValidAddress 
+    }
   });
 
   const { data: contracts, isLoading: contractsLoading } = useGetWalletContractInteractions(address || "", {
-    query: { enabled: !!isValidAddress }
+    query: { 
+      queryKey: ["walletContracts", address],
+      enabled: !!isValidAddress 
+    }
   });
 
   if (!address) {
